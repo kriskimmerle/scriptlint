@@ -1,0 +1,18 @@
+#!/bin/sh
+# Extensionless script using /bin/sh
+
+set -e
+
+deploy_app() {
+    echo "Deploying..."
+    rsync -avz ./dist/ server:/var/www/app/
+}
+
+restart_services() {
+    echo "Restarting..."
+    ssh server 'sudo systemctl restart myapp'
+}
+
+deploy_app
+restart_services
+echo "Done"
